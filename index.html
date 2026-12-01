@@ -62,9 +62,14 @@
       </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/animejs@4.1.4/lib/anime.iife.min.js"></script>
-    <script src="js/cards.js"></script>
-    <script src="js/score.js"></script>
-    <script src="js/nav.js"></script>
+    <script type="module">
+      import { initNav } from "./js/nav.js";
+      import { initCardsAnim } from "./js/cards.js";
+      import { initScoreAnim } from "./js/score.js";
+
+      initNav();
+      initCardsAnim();
+      initScoreAnim();
+    </script>
   </body>
 </html>
