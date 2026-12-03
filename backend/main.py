@@ -6,9 +6,12 @@ from pypinyin import lazy_pinyin, Style
 from snownlp import SnowNLP
 from datetime import datetime, timezone
 
-from storage import save_record, get_history      # ← 新增：跟存储层打交道，只经过这一行
+from storage import init_db, save_record, get_history      # ← 新增：跟存储层打交道，只经过这一行
+
 
 app = FastAPI()
+
+init_db()  # 初始化数据库
 
 app.add_middleware(
     CORSMiddleware,
@@ -62,4 +65,4 @@ def analyze(req: AnalyzeRequest):
 
 @app.get("/api/history")
 def history():
-    return get_history()
+    return get_history(10)
