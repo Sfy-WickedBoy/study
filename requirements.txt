@@ -1,0 +1,5 @@
+# 依赖分两处：
+#   后端 → backend/requirements.txt（FastAPI 服务）
+#   前端 → package.json（Next.js / React）
+# 在根目录执行 `pip install -r requirements.txt`，等价于到 backend/ 里装。
+-r backend/requirements.txt

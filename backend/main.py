@@ -15,7 +15,13 @@ from dotenv import load_dotenv
 
 load_dotenv()                        # ← 读同目录下的 .env
 
-ALLOWED_ORIGINS = os.getenv("ALLOWED_ORIGINS").split(",")
+# 缺 .env 时给一个本地默认值，避免 os.getenv 返回 None 直接抛 AttributeError；
+# 顺手去掉逗号两侧的空格，防止 "http://a, http://b" 这种写法匹配不上。
+ALLOWED_ORIGINS = [
+    o.strip()
+    for o in os.getenv("ALLOWED_ORIGINS", "http://localhost:3000").split(",")
+    if o.strip()
+]
 
 app = FastAPI()
 
